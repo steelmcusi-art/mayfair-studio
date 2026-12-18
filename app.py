@@ -39,7 +39,6 @@ def get_db():
     db.row_factory = sqlite3.Row
     return db
 
-
 def init_db():
     os.makedirs(os.path.dirname(DATABASE), exist_ok=True)
     os.makedirs(UPLOAD_FOLDER, exist_ok=True)
@@ -457,5 +456,21 @@ def health():
 
 init_db()
 
+admin_username = os.environ.get("ADMIN_USERNAME")
+admin_password = os.environ.get("ADMIN_PASSWORD")
+
+if admin_username and admin_password:
+    with get_db() as db:
+        existing = db.execute(
+            "SELECT id FROM admins WHERE username = ?",
+            (admin_username,)
+        ).fetchone()
+
+        if existing is None:
+            db.execute(
+                "INSERT INTO admins (username, password) VALUES (?, ?)",
+                (admin_username, generate_password_hash(admin_password))
+            )
+            db.commit()
 if __name__ == "__main__":
     app.run(debug=True)
