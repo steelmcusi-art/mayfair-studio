@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayfair Studio Eswatini</title>
+    <style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #302044;
+}
+
+header {
+    background: #6741A5;
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    padding: 85px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #6741A5, #9270C8);
+    color: white;
+}
+
+.hero h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero a {
+    display: inline-block;
+    background: white;
+    color: #6741A5;
+    padding: 13px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin: 8px;
+    font-weight: bold;
+}
+
+.services {
+    padding: 35px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.services h2,
+.services > p {
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 28px;
+}
+
+.services > p {
+    margin-bottom: 25px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.service-card {
+    background: #EDE5F7;
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #302044;
+    transition: transform 0.2s;
+}
+
+.service-card:hover {
+    background: #DCCBF1;
+    transform: translateY(-5px);
+}
+
+.contact {
+    text-align: center;
+    padding: 35px 20px;
+    background: #6741A5;
+    color: white;
+}
+
+.contact a {
+    color: white;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #302044;
+    color: white;
+}
+.salon-logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 10px;
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="{{ url_for('static', filename='images/mayfair-logo.png') }}"
+         alt="Mayfair Studio Eswatini Logo"
+         class="salon-logo">
+
+    <h1>Mayfair Studio Eswatini</h1>
+    <p>Beauty • Style • Confidence</p>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="/booking">Book Now</a>
+        <a href="/admin/login">Admin</a>
+
+    </nav>
+</header>
+<section class="hero">
+    <h2>Welcome to Mayfair Studio</h2>
+    <p>Your beauty and style destination in Matsapha, Eswatini.</p>
+<p>
+    <a href="/booking">Book an Appointment</a>
+</p>
+    <a href="#services">Explore Our Services</a>
+</section>
+
+<section class="services" id="services">
+    <h2>Our Services</h2>
+    <p>Select a service to view its photo gallery.</p>
+
+    <div class="service-grid">
+        {% for service in services %}
+        <a class="service-card"
+           href="{{ url_for('service_gallery', service_id=service.id) }}">
+            <h3>{{ service.name }}</h3>
+            <p>View photos →</p>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Visit Mayfair Studio</h2>
+    <p>1st Ave, Matsapha, Eswatini</p>
+    <p>Phone: <a href="tel:+26876539454">+268 7653 9454</a></p>
+<p>
+    <a href="/booking">Book Online</a>
+</p>
+
+<p>
+    <a href="https://wa.me/26876539454?text=Hello%20Mayfair%20Studio%2C%20I%20would%20like%20to%20book%20an%20appointment.">
+        Book via WhatsApp
+    </a>
+</p>
+    <p>WhatsApp:
+        <a href="https://wa.me/26876539454">Chat with us</a>
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 Mayfair Studio Eswatini</p>
+</footer>
+
+</body>
+</html>

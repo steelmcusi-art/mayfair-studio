@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | Mayfair Studio</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f8f4f0;
+            color: #292421;
+        }
+        .container {
+            max-width: 550px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000012;
+        }
+        h1 { text-align: center; }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 6px;
+            background: #292421;
+            color: white;
+            font-size: 16px;
+        }
+        .message {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 6px;
+        }
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #76513d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Book an Appointment</h1>
+    <p style="text-align:center">
+        Mayfair Studio Eswatini
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Full Name</label>
+        <input type="text" name="customer_name"
+               placeholder="Your full name" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone"
+               placeholder="+268..." required>
+
+        <label>Select Service</label>
+        <select name="service_id" required>
+            <option value="">Choose a service</option>
+            {% for service in services %}
+            <option value="{{ service.id }}">
+                {{ service.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Appointment Date</label>
+        <input type="date" name="booking_date" required>
+
+        <label>Preferred Time</label>
+        <input type="time" name="booking_time" required>
+
+        <label>Additional Notes (Optional)</label>
+        <textarea name="notes" rows="4"
+                  placeholder="Any additional information?"></textarea>
+
+        <button type="submit">Submit Booking Request</button>
+    </form>
+
+    <a class="back" href="/">Back to Homepage</a>
+</div>
+
+</body>
+</html>

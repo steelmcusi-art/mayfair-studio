@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bookings | Mayfair Studio</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f8f4f0;
+            color: #292421;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .booking {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+        button {
+            padding: 10px 14px;
+            margin: 5px 3px 0 0;
+            border: none;
+            border-radius: 6px;
+            color: white;
+        }
+        .confirm { background: #277a45; }
+        .reject { background: #a83232; }
+        .complete { background: #76513d; }
+        a { color: #76513d; }
+        .status {
+            font-weight: bold;
+        }
+        form { display: inline-block; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>Customer Bookings</h1>
+        <p>Mayfair Studio Eswatini</p>
+    </div>
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+</header>
+
+{% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+{% endwith %}
+
+{% for booking in bookings %}
+<div class="booking">
+    <h2>{{ booking.customer_name }}</h2>
+
+    <p><strong>Phone:</strong> {{ booking.phone }}</p>
+<a href="https://wa.me/{{ booking.phone|replace('+', '')|replace(' ', '')|replace('-', '') }}"
+   target="_blank"
+   rel="noopener">
+    Contact Customer on WhatsApp
+</a>
+    <p><strong>Service:</strong> {{ booking.service_name }}</p>
+    <p><strong>Date:</strong> {{ booking.booking_date }}</p>
+    <p><strong>Time:</strong> {{ booking.booking_time }}</p>
+    <p><strong>Notes:</strong> {{ booking.notes or "None" }}</p>
+    <p class="status">
+        Status: {{ booking.status }}
+    </p>
+
+    {% if booking.status == "Pending" %}
+    <form method="POST"
+          action="{{ url_for('update_booking', booking_id=booking.id, action='confirm') }}">
+        <button class="confirm">Confirm</button>
+    </form>
+
+    <form method="POST"
+          action="{{ url_for('update_booking', booking_id=booking.id, action='reject') }}">
+        <button class="reject">Reject</button>
+    </form>
+    {% endif %}
+
+    {% if booking.status == "Confirmed" %}
+    <form method="POST"
+          action="{{ url_for('update_booking', booking_id=booking.id, action='complete') }}">
+        <button class="complete">Mark Completed</button>
+    </form>
+    {% endif %}
+</div>
+{% else %}
+<p>No bookings have been submitted yet.</p>
+{% endfor %}
+
+</body>
+</html>

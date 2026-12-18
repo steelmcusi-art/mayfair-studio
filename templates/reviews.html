@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews | Mayfair Studio</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #EDE5F7;
+            color: #302044;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            background: #6741A5;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 25px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+            border: 1px solid #DCCBF1;
+            border-radius: 7px;
+        }
+
+        button {
+            background: #6741A5;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .stars {
+            color: #9270C8;
+            font-size: 20px;
+        }
+
+        a {
+            color: #6741A5;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Customer Reviews</h1>
+    <p>Share your Mayfair Studio experience</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Leave a Review</h2>
+
+        <form method="POST">
+            <label>Your Name</label>
+            <input type="text" name="customer_name"
+                   maxlength="80" required>
+
+            <label>Your Rating</label>
+            <select name="rating" required>
+                <option value="">Select rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+            </select>
+
+            <label>Your Comment</label>
+            <textarea name="comment" rows="5"
+                      maxlength="1000" required></textarea>
+
+            <button type="submit">Submit Review</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>What Our Customers Say</h2>
+
+        {% for review in reviews %}
+            <div>
+                <h3>{{ review.customer_name }}</h3>
+                <p class="stars">
+                    {{ "★" * review.rating }}
+                </p>
+                <p>{{ review.comment }}</p>
+                <hr>
+            </div>
+        {% else %}
+            <p>No approved reviews yet. Be the first to share your experience!</p>
+        {% endfor %}
+    </div>
+
+    <p><a href="/">← Back to Home</a></p>
+
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Reviews | Mayfair Studio</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #EDE5F7;
+            color: #302044;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .review {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        .approve {
+            background: #6741A5;
+        }
+
+        .delete {
+            background: #b83250;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        a {
+            color: #6741A5;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Manage Customer Reviews</h1>
+    <p>Approve reviews before they appear on the public website.</p>
+
+    {% for review in reviews %}
+        <div class="review">
+            <h3>{{ review.customer_name }}</h3>
+
+            <p style="color:#9270C8;">
+                {{ "★" * review.rating }}
+            </p>
+
+            <p>{{ review.comment }}</p>
+
+            <p class="status">
+                Status:
+                {% if review.approved %}
+                    Approved
+                {% else %}
+                    Pending approval
+                {% endif %}
+            </p>
+
+            {% if not review.approved %}
+                <form method="POST"
+                      action="{{ url_for('manage_review', review_id=review.id, action='approve') }}"
+                      style="display:inline;">
+                    <button class="approve" type="submit">
+                        Approve
+                    </button>
+                </form>
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('manage_review', review_id=review.id, action='delete') }}"
+                  style="display:inline;"
+                  onsubmit="return confirm('Delete this review?');">
+                <button class="delete" type="submit">
+                    Delete
+                </button>
+            </form>
+        </div>
+    {% else %}
+        <p>No customer reviews have been submitted yet.</p>
+    {% endfor %}
+
+    <p><a href="{{ url_for('admin_dashboard') }}">← Back to Admin Dashboard</a></p>
+
+</div>
+</body>
+</html>
+
